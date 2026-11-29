@@ -8,15 +8,21 @@ from typing import Any
 
 from app.seed import SEED_ROWS
 
+# 修复承接关系台账：督办单与生态修复之间可追溯的承接回执。
+# 它是跨模块关系表，不属于18个业务模块，因此不计入 module_names/概览/健康检查。
+HANDOVER_TABLE = "restore_handover"
+
 
 class Store:
     def __init__(self) -> None:
         self._tables: dict[str, list[dict[str, Any]]] = {
             name: [dict(row) for row in rows] for name, rows in SEED_ROWS.items()
         }
+        self._tables.setdefault(HANDOVER_TABLE, [])
 
     def module_names(self) -> list[str]:
-        return sorted(self._tables)
+        # 承接关系是独立台账，不对外暴露为业务模块，保持18个模块不变。
+        return sorted(name for name in self._tables if name != HANDOVER_TABLE)
 
     def rows(self, module: str) -> list[dict[str, Any]]:
         return self._tables.setdefault(module, [])

@@ -60,6 +60,15 @@
             >
               {{ action }}
             </button>
+            <button
+              v-if="handoverEnabled"
+              class="link"
+              type="button"
+              :data-testid="`handover-pick-${row.id}`"
+              @click="selectHandover(row)"
+            >
+              承接
+            </button>
           </td>
         </tr>
         <tr v-if="!rows.length">
@@ -69,6 +78,14 @@
         </tr>
       </tbody>
     </table>
+
+    <RepairHandoverPanel
+      v-if="handoverEnabled && selectedId"
+      :key="`${meta.key}-${selectedId}`"
+      :mode="handoverMode"
+      :entity-id="selectedId"
+      @reload="reload"
+    />
 
     <div v-if="showCreate" class="modal-backdrop" data-testid="create-modal">
       <form class="modal" @submit.prevent="submitCreate">
@@ -103,6 +120,7 @@ import {
   moduleMeta,
   runAction as applyAction,
 } from '@/api/backend-service'
+import RepairHandoverPanel from '@/components/RepairHandoverPanel.vue'
 import type { EntryRow } from '@/data/types'
 
 const props = defineProps<{ moduleKey: string }>()
@@ -115,6 +133,17 @@ const filterFields = meta.fields.slice(0, 3)
 const showCreate = ref(false)
 const creating = ref(false)
 const createValues = ref<Record<string, string>>({})
+
+// 修复承接只在督办整改与生态修复两个工作台出现。
+const handoverEnabled = computed(() => props.moduleKey === 'rectify_order' || props.moduleKey === 'eco_restore')
+const handoverMode = computed<'order' | 'restore'>(() =>
+  props.moduleKey === 'rectify_order' ? 'order' : 'restore',
+)
+const selectedId = ref<number | null>(null)
+
+function selectHandover(row: EntryRow) {
+  selectedId.value = Number(row.id)
+}
 const stats = computed(() => [
   { label: meta.metrics[0], value: total.value },
   { label: meta.metrics[1], value: rows.value.filter((row) => row.status === meta.statuses[1]).length },

@@ -29,3 +29,8 @@ class EntryPayload(BaseModel):
 class ActionPayload(BaseModel):
     action: str
     remark: str | None = None
+
+
+class HandoverWithdrawPayload(BaseModel):
+    """撤回修复承接时携带的实际撤回结论。"""
+    reason: str = ""

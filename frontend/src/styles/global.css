@@ -70,3 +70,23 @@ body { margin: 0; background: #f6f8fb; color: #1f2937; }
 .analysis-chart { display: flex; align-items: flex-end; gap: 8px; height: 160px; padding: 12px 0; }
 .analysis-bar { flex: 1; border-radius: 4px 4px 0 0; background: var(--brand); min-width: 24px; position: relative; transition: height 0.4s; }
 .analysis-bar span { position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%); font-size: 10px; color: var(--muted); white-space: nowrap; }
+/* 修复承接回执面板 */
+.handover-panel { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-top: 16px; }
+.handover-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.handover-head h3 { margin: 0; font-size: 15px; }
+.handover-body { display: flex; flex-direction: column; gap: 10px; margin: 12px 0; }
+.handover-card { border: 1px solid var(--border); border-left: 4px solid var(--brand); border-radius: 8px; padding: 12px; background: #f8fafc; }
+.handover-card[data-status='已撤回'] { border-left-color: #ef4444; }
+.handover-card[data-status='待承接'] { border-left-color: #f59e0b; }
+.handover-card-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.handover-tag { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #e2e8f0; color: #334155; }
+.handover-tag.open { background: #dcfce7; color: #166534; }
+.handover-tag.blocked { background: #fee2e2; color: #991b1b; }
+.handover-scope { font-size: 13px; margin: 4px 0; }
+.handover-meta { font-size: 12px; color: var(--muted); margin: 4px 0; }
+.handover-actions { display: flex; gap: 8px; margin-top: 8px; }
+.handover-empty { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; color: var(--muted); padding: 12px; border: 1px dashed var(--border); border-radius: 8px; }
+.handover-message { font-size: 13px; padding: 8px 10px; border-radius: 6px; }
+.handover-message.ok { background: #ecfdf5; color: #047857; }
+.handover-message.err { background: #fef2f2; color: #b91c1c; }
+.handover-history h4 { font-size: 13px; margin: 12px 0 6px; color: var(--muted); }
